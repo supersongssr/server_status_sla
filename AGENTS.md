@@ -1,6 +1,11 @@
-a server node sla log and report 
+# A Server Availability Report 
+请使用中文交流
 
-## Project Tech Stack
-语言: python3
-sql: sqlite3 
-    - peewee 
+## 技术栈
+- language: python3 
+- sql: sqlite 
+    - qeewee 
+
+## 数据来源
+stats.json 
+支持自定义路径
