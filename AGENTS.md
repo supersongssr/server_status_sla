@@ -6,6 +6,3 @@
 - sql: sqlite 
     - qeewee 
 
-## 数据来源
-stats.json 
-支持自定义路径

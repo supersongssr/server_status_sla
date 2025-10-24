@@ -1,0 +1,52 @@
+app:
+  name: "Server SA Monitor"
+  version: "0.0.1"
+  timezone: "Asia/Shanghai"
+
+data_source:
+  stats_file_path: "stats.json"
+  check_interval_seconds: 60
+  # backup_sources: 
+  #   - "stats.json.backup"
+  #   - "backup/stats.json"
+
+sa_calculation:
+  # 运营商映射
+  isp_mapping:
+    联通: "ping_10010"
+    电信: "ping_189"
+    移动: "ping_10086"
+  
+  # sa评分算法
+  thresholds:
+    excellent: 10    # 优秀阈值(ms)
+    good: 30         # 良好阈值(ms)
+    poor: 70        # 差评阈值(ms)
+  
+  # global_sa计算权重
+  global_weights:
+    default: 1.0     # 默认权重
+
+server_management:
+  auto_discovery: true
+  # inactive_threshold_hours: 1
+  # preserve_history: true
+
+export:
+  nodehub_api:
+    enabled: true
+    # format: "simple"  # simple格式：sa, sa_cu, sa_cm, sa_ct
+  
+  frontend:
+    current:
+      # update_interval: 60
+    yearly:
+      days: 365
+      high_sa_threshold: 30.0
+    daily:
+      hours: 24
+      high_sa_threshold: 35.0
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
